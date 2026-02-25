@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treino Prova - MDC e MMC</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0f172a;
+  color:white;
+  text-align:center;
+}
+.card{
+  margin:15px;
+  padding:20px;
+  background:#1e293b;
+  border-radius:20px;
+}
+button{
+  padding:10px 15px;
+  margin:5px;
+  border:none;
+  border-radius:10px;
+  background:#facc15;
+  font-weight:bold;
+}
+.highlight{
+  color:#22c55e;
+  font-weight:bold;
+}
+.numero{
+  display:inline-block;
+  padding:6px 10px;
+  margin:4px;
+  border-radius:8px;
+  background:#334155;
+}
+.maior{
+  background:#22c55e;
+  color:black;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>📘 PASSO 1 – O QUE É DIVISOR?</h2>
+<p>Divisor é número que divide outro sem sobrar.</p>
+<p>Se sobra → não é divisor.</p>
+</div>
+
+<div class="card">
+<h2>📦 PASSO 2 – O QUE É MDC?</h2>
+<p>MDC = Maior Divisor Comum</p>
+<p>Maior = o maior possível</p>
+<p>Divisor = não sobra</p>
+<p>Comum = funciona nos dois</p>
+
+<button onclick="mostrarMDC()">Ver exemplo 8 e 12</button>
+<div id="mdcExemplo"></div>
+
+<p class="highlight">Se falar dividir, cortar, separar → MDC</p>
+</div>
+
+<div class="card">
+<h2>⏱️ PASSO 3 – O QUE É MMC?</h2>
+<p>MMC = Mínimo Múltiplo Comum</p>
+<p>Múltiplo = número da tabuada</p>
+<p>Mínimo = o menor que aparece nos dois</p>
+
+<button onclick="mostrarMMC()">Ver exemplo 6 e 9</button>
+<div id="mmcExemplo"></div>
+
+<p class="highlight">Se falar juntos, ao mesmo tempo → MMC</p>
+</div>
+
+<div class="card">
+<h2>🧮 PASSO 4 – FATORAÇÃO SIMULTÂNEA</h2>
+<p>Dividimos pelos números primos: 2, 3, 5, 7...</p>
+<button onclick="mostrarFatoracao()">Ver exemplo 30 e 36</button>
+<div id="fatoracao"></div>
+</div>
+
+<div class="card">
+<h2>➗ PASSO 5 – FRAÇÕES</h2>
+<p>Se os denominadores são diferentes → fazer MMC.</p>
+<button onclick="mostrarFracao()">Ver exemplo 1/4 + 1/6</button>
+<div id="fracao"></div>
+</div>
+
+<div class="card">
+<h2>📝 TREINO COM A FOLHA</h2>
+<p>Exercício 8 (Placas 150 e 65 km)</p>
+<button onclick="ex8()">Resolver</button>
+<div id="res8"></div>
+
+<p>Exercício 10 (14, 20 e 30 segundos)</p>
+<button onclick="ex10()">Resolver</button>
+<div id="res10"></div>
+</div>
+
+<script>
+
+function mostrarMDC(){
+let divisores8=[1,2,4,8];
+let divisores12=[1,2,3,4,6,12];
+
+let comuns=divisores8.filter(d=>divisores12.includes(d));
+
+let html="<p>Divisores de 8:</p>";
+divisores8.forEach(d=>html+="<span class='numero'>"+d+"</span>");
+
+html+="<p>Divisores de 12:</p>";
+divisores12.forEach(d=>html+="<span class='numero'>"+d+"</span>");
+
+html+="<p>Comuns:</p>";
+comuns.forEach(d=>{
+if(d==4){
+html+="<span class='numero maior'>"+d+"</span>";
+}else{
+html+="<span class='numero'>"+d+"</span>";
+}
+});
+
+html+="<h3 class='highlight'>MDC(8,12) = 4</h3>";
+
+document.getElementById("mdcExemplo").innerHTML=html;
+}
+
+function mostrarMMC(){
+let html="<p>Múltiplos de 6:</p>";
+html+="<span class='numero'>6</span>";
+html+="<span class='numero'>12</span>";
+html+="<span class='numero maior'>18</span>";
+
+html+="<p>Múltiplos de 9:</p>";
+html+="<span class='numero'>9</span>";
+html+="<span class='numero maior'>18</span>";
+
+html+="<h3 class='highlight'>MMC(6,9) = 18</h3>";
+
+document.getElementById("mmcExemplo").innerHTML=html;
+}
+
+function mostrarFatoracao(){
+let html="<p>30 | 36</p>";
+html+="<p>÷2 → 15 | 18</p>";
+html+="<p>÷3 → 5 | 6</p>";
+html+="<p>÷3 → 5 | 2</p>";
+html+="<p>÷5 → 1 | 2</p>";
+html+="<p>÷2 → 1 | 1</p>";
+html+="<p class='highlight'>Para MDC pega divisões comuns.</p>";
+html+="<p class='highlight'>Para MMC pega todas.</p>";
+
+document.getElementById("fatoracao").innerHTML=html;
+}
+
+function mostrarFracao(){
+let html="<p>MMC(4,6) = 12</p>";
+html+="<p>1/4 = 3/12</p>";
+html+="<p>1/6 = 2/12</p>";
+html+="<h3 class='highlight'>3/12 + 2/12 = 5/12</h3>";
+
+document.getElementById("fracao").innerHTML=html;
+}
+
+function ex8(){
+let html="<p>Maior distância possível → MDC</p>";
+html+="<p>MDC(150,65)</p>";
+html+="<p class='highlight'>Resposta: 5 km</p>";
+document.getElementById("res8").innerHTML=html;
+}
+
+function ex10(){
+let html="<p>Quando piscam juntos → MMC</p>";
+html+="<p>MMC(14,20,30) = 420</p>";
+html+="<p>420 segundos = 7 minutos</p>";
+html+="<h3 class='highlight'>Piscam juntos às 14:07</h3>";
+document.getElementById("res10").innerHTML=html;
+}
+
+</script>
+
+</body>
+</html>
